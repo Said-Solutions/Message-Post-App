@@ -1,0 +1,7 @@
+[
+  {"name": "id", "type": "STRING"},
+  {"name": "postId", "type": "STRING"},
+  {"name": "userEmail", "type": "STRING"},
+  {"name": "body", "type": "STRING"},
+  {"name": "createdAt", "type": "FLOAT"}
+]

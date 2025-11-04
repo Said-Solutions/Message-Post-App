@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "CommentEvent",
+  "namespace": "com.crystalloids",
+  "fields": [
+    { "name": "id",        "type": "string" },
+    { "name": "postId",    "type": "string" },
+    { "name": "userEmail", "type": "string" },
+    { "name": "body",      "type": "string" },
+    { "name": "createdAt", "type": "double" }
+  ]
+}

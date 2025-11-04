@@ -1,0 +1,83 @@
+
+{
+  "info": {
+    "name": "Message Post App",
+    "_postman_id": "b9f6f6c0-eabc-41b5-8b1b-aaa0000abcd1",
+    "description": "FastAPI + Firestore + Pub/Sub + BigQuery",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/healthz"
+      }
+    },
+    {
+      "name": "Create Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{FIREBASE_ID_TOKEN}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"body\":\"Hello from FastAPI\"}" },
+        "url": "{{BASE_URL}}/posts"
+      }
+    },
+    {
+      "name": "List Posts",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{FIREBASE_ID_TOKEN}}" }],
+        "url": "{{BASE_URL}}/posts"
+      }
+    },
+    {
+      "name": "Get Post",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{FIREBASE_ID_TOKEN}}" }],
+        "url": "{{BASE_URL}}/posts/{{POST_ID}}"
+      }
+    },
+    {
+      "name": "Update Post",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{FIREBASE_ID_TOKEN}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"body\":\"Updated body\"}" },
+        "url": "{{BASE_URL}}/posts/{{POST_ID}}"
+      }
+    },
+    {
+      "name": "Delete Post",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{FIREBASE_ID_TOKEN}}" }],
+        "url": "{{BASE_URL}}/posts/{{POST_ID}}"
+      }
+    },
+    {
+      "name": "Add Comment (Publishes to Pub/Sub)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{FIREBASE_ID_TOKEN}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"body\":\"Great post!\"}" },
+        "url": "{{BASE_URL}}/posts/{{POST_ID}}/comments"
+      }
+    }
+  ],
+  "variable": [
+    { "key": "BASE_URL", "value": "http://127.0.0.1:8080" },
+    { "key": "FIREBASE_ID_TOKEN", "value": "" },
+    { "key": "POST_ID", "value": "" }
+  ]
+}

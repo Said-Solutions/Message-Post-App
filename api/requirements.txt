@@ -1,0 +1,8 @@
+fastapi==0.115.5
+uvicorn[standard]==0.31.1
+google-cloud-bigquery==3.25.0
+google-cloud-pubsub==2.21.5
+google-auth==2.35.0
+python-jose==3.3.0
+pydantic==2.12.3
+python-dotenv==1.2.1
